@@ -1,0 +1,81 @@
+{
+  "seed": 20260923,
+  "samples_per_scenario": 300,
+  "scenarios": [
+    {
+      "scenario": "full_stream",
+      "samples_generated": 300,
+      "packets_sent": 300,
+      "packets_delivered": 300,
+      "packets_lost": 0,
+      "packets_corrupted": 0,
+      "packets_rejected_crc": 0,
+      "bytes_sent": 3300,
+      "mean_latency_ms": 0.0,
+      "p95_latency_ms": 0.0,
+      "reduction_pct": 0.0,
+      "crc_detection_pct": 0.0,
+      "delivery_rate_pct": 100.0
+    },
+    {
+      "scenario": "delta_throttle",
+      "samples_generated": 300,
+      "packets_sent": 107,
+      "packets_delivered": 107,
+      "packets_lost": 0,
+      "packets_corrupted": 0,
+      "packets_rejected_crc": 0,
+      "bytes_sent": 1177,
+      "mean_latency_ms": 0.0,
+      "p95_latency_ms": 0.0,
+      "reduction_pct": 64.33,
+      "crc_detection_pct": 0.0,
+      "delivery_rate_pct": 100.0
+    },
+    {
+      "scenario": "packet_loss",
+      "samples_generated": 300,
+      "packets_sent": 107,
+      "packets_delivered": 91,
+      "packets_lost": 16,
+      "packets_corrupted": 0,
+      "packets_rejected_crc": 0,
+      "bytes_sent": 1177,
+      "mean_latency_ms": 17.54,
+      "p95_latency_ms": 28.57,
+      "reduction_pct": 64.33,
+      "crc_detection_pct": 0.0,
+      "delivery_rate_pct": 85.05
+    },
+    {
+      "scenario": "bit_errors",
+      "samples_generated": 300,
+      "packets_sent": 107,
+      "packets_delivered": 103,
+      "packets_lost": 0,
+      "packets_corrupted": 4,
+      "packets_rejected_crc": 4,
+      "bytes_sent": 1177,
+      "mean_latency_ms": 16.72,
+      "p95_latency_ms": 28.19,
+      "reduction_pct": 64.33,
+      "crc_detection_pct": 100.0,
+      "delivery_rate_pct": 96.26
+    },
+    {
+      "scenario": "mixed_degradation",
+      "samples_generated": 300,
+      "packets_sent": 107,
+      "packets_delivered": 95,
+      "packets_lost": 10,
+      "packets_corrupted": 2,
+      "packets_rejected_crc": 2,
+      "bytes_sent": 1177,
+      "mean_latency_ms": 27.17,
+      "p95_latency_ms": 47.89,
+      "reduction_pct": 64.33,
+      "crc_detection_pct": 100.0,
+      "delivery_rate_pct": 88.79
+    }
+  ]
+}

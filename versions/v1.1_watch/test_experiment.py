@@ -69,6 +69,7 @@ class ExperimentRunnerTests(unittest.TestCase):
         self.assertEqual(summary["packets_sent"], 50)
         self.assertEqual(summary["packets_delivered"], 50)
         self.assertEqual(summary["delivery_rate_pct"], 100.0)
+        self.assertEqual(summary["crc_detection_pct"], 0.0)
 
     def test_crc_detects_every_injected_corruption(self):
         config = experiment.ExperimentConfig(

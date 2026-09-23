@@ -173,7 +173,7 @@ def run_experiment(config):
         "reduction_pct": round(100.0 * (1.0 - sent / config.samples), 2),
         "crc_detection_pct": (
             round(100.0 * rejected_crc / corrupted, 2)
-            if corrupted else 100.0
+            if corrupted else 0.0
         ),
         "delivery_rate_pct": round(100.0 * received / sent, 2) if sent else 0.0,
     }
