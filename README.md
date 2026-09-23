@@ -115,6 +115,28 @@ py ar_overlay.py --source screen # 屏幕模式
 持续检测画面物体（YOLOv8n，自动降级 Haar 人脸），钢铁侠式四角框 + 标签 + 系统面板。
 按键：`d` 开关检测 · `n` GLM 识别当前场景并语音播报 · `s` 截图 · `q` 退出。
 
+## 第二阶段：GTP/1.0 可穿戴遥测 + AR HUD
+
+第二阶段把第一阶段的单一视频流扩展为“视频 + 心率/电量遥测”。当前没有
+华为 GT5 真机，正式实验使用固定随机种子的模拟心率和可配置劣化信道；标准
+BLE 心率服务接口保留，但不把模拟结果表述为真机实测。
+
+```powershell
+# 运行 5 组可复现实验，生成 CSV / JSON / PNG
+python versions\v1.1_watch\run_stage2_experiment.py --output docs\stage2_results
+
+# 无摄像头 HUD 自检，生成成果截图
+python versions\v1.1_watch\hr_hud_full.py --source none --hr-source sim `
+  --seed 20260923 --selftest `
+  --selftest-output docs\stage2_results\stage2_hud_preview.png
+
+# 完整第二阶段测试
+python -m unittest discover -s versions\v1.1_watch -p "test_*.py" -v
+```
+
+第二阶段模块说明与实验指标见
+[`versions/v1.1_watch/README.md`](versions/v1.1_watch/README.md)。
+
 ## API Key 安全说明
 
 真实 Key 放在 `config_local.py`（已被 .gitignore 忽略）或环境变量 `ZHIPU_API_KEY`，

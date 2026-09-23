@@ -58,7 +58,7 @@ LOCK = threading.Lock()
 ST = {"frame": None, "dets": [], "det_on": True, "det_ms": 0.0, "det_name": "",
       "fps": 0.0, "bpm": 0, "batt": 84, "frames": 0, "crc": 0, "skip": 0,
       "trend": [], "hr_visible": True, "glm": "J.A.R.V.I.S. 待命：按 n 识别场景",
-      "measuring": True}
+      "measuring": True, "det_ready": False}
 
 
 def put(k, v):
@@ -184,7 +184,19 @@ class HaarDet:
                     minSize=(60, 60))]
 
 
-def make_detector():
+class OfflineDet:
+    """HUD 自检专用：不访问网络、不依赖摄像头或可选模型。"""
+
+    name = "OFFLINE SELFTEST"
+
+    def detect(self, frame):
+        return []
+
+
+def make_detector(offline=False):
+    if offline:
+        print("[检测器] 自检使用离线空检测器（确定性路径）")
+        return OfflineDet()
     try:
         det = YoloDet()
         print("[检测器] YOLOv8n（80 类物体）")
@@ -210,11 +222,12 @@ def detect_thread(det, stop):
             dets = []
         put("dets", dets)
         put("det_ms", (time.time() - t0) * 1000)
+        put("det_ready", True)
         time.sleep(0.01)
 
 
 # ---------- GTP 心率模拟（模拟 GT5 遥测） ----------
-def telemetry_thread(source, stop):
+def telemetry_thread(source, stop, seed=20260923):
     """遥测源驱动：sim=模拟 GT5 / ble=标准 BLE 心率设备（心率带等）。"""
     def on_hr(bpm):
         put("bpm", bpm)
@@ -231,7 +244,8 @@ def telemetry_thread(source, stop):
         src = telemetry.BleHrSource(on_hr=on_hr, on_batt=on_batt,
                                     address=get("address") or None)
     else:
-        src = telemetry.SimSource(on_hr=on_hr, on_batt=on_batt)
+        src = telemetry.SimSource(
+            on_hr=on_hr, on_batt=on_batt, seed=seed)
     src.start(stop)
 
 
@@ -482,7 +496,11 @@ def main():
                     help="心率源：sim 模拟 / ble 标准 BLE 心率设备")
     ap.add_argument("--address", default="",
                     help="BLE 心率设备地址（ble 模式可选，留空自动扫描）")
+    ap.add_argument("--seed", type=int, default=20260923,
+                    help="模拟心率随机种子（用于复现实验）")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--selftest-output", default="full_hud_preview.jpg",
+                    help="自检截图输出路径")
     args = ap.parse_args()
     source = "none" if args.source == "none" else args.source
 
@@ -503,11 +521,11 @@ def main():
             break
         time.sleep(0.1)
 
-    det = make_detector()
+    det = make_detector(offline=args.selftest)
     threading.Thread(target=detect_thread, args=(det, stop),
                      daemon=True).start()
     threading.Thread(target=telemetry_thread,
-                     args=(args.hr_source, stop), daemon=True).start()
+                     args=(args.hr_source, stop, args.seed), daemon=True).start()
     if not args.selftest:
         threading.Thread(target=input_thread, args=(stop,),
                          daemon=True).start()
@@ -516,13 +534,13 @@ def main():
 
     if args.selftest:
         deadline = time.time() + 12
-        while time.time() < deadline and get("det_ms") == 0:
+        while time.time() < deadline and not get("det_ready"):
             time.sleep(0.2)
         time.sleep(0.5)
         img = get_view()
         draw_hud(img, get("dets"), det.name, get("det_ms"), get("det_on"))
-        cv2.imwrite("full_hud_preview.jpg", img)
-        print("saved full_hud_preview.jpg | targets:", len(get("dets")),
+        cv2.imwrite(args.selftest_output, img)
+        print("saved %s | targets:" % args.selftest_output, len(get("dets")),
               "| GTP frames:", get("frames"))
         stop.set()
         return

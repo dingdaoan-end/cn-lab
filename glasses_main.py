@@ -195,14 +195,15 @@ def send_result_text(sock, result_dest, text):
 def capture_one_frame(source):
     """抓拍一帧（BGR）：摄像头模式直接取图传线程缓存的最新帧（独占设备
     不允许开第二个 capture）；屏幕模式现场抓屏。"""
-    if source != "screen" and not CAMERA_FALLBACK:
+    from_stream_cache = source != "screen" and not CAMERA_FALLBACK
+    if from_stream_cache:
         frame = get_latest_frame()
         if frame is None:
             return None
     else:
         from PIL import ImageGrab
         frame = cv2.cvtColor(np.asarray(ImageGrab.grab()), cv2.COLOR_RGB2BGR)
-    if config.CAPTURE_SCALE != 1.0:
+    if not from_stream_cache and config.CAPTURE_SCALE != 1.0:
         frame = cv2.resize(frame, None, fx=config.CAPTURE_SCALE,
                            fy=config.CAPTURE_SCALE)
     return frame
