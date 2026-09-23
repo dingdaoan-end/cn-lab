@@ -22,3 +22,4 @@ snapshot_check.jpg
 *.apk
 !hr_hud_preview.jpg
 !full_hud_preview.jpg
+.worktrees/
