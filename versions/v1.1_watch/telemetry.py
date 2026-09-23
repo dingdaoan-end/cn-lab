@@ -18,6 +18,18 @@ from dataclasses import dataclass
 import gtp
 
 
+def generate_hr_trace(count, seed, base=96.0):
+    """生成可复现的慢跑心率序列。"""
+    rng = random.Random(seed)
+    bpm = float(base)
+    trace = []
+    for _ in range(count):
+        bpm += rng.uniform(-2, 2) + (base - bpm) * 0.05
+        bpm = max(62, min(148, bpm))
+        trace.append(int(round(bpm)))
+    return trace
+
+
 @dataclass
 class TelemetryStats:
     """端到端 GTP 遥测统计。"""
@@ -77,12 +89,17 @@ class SimSource:
     name = "SIM(GT5 模拟)"
 
     def __init__(self, on_hr=None, on_batt=None,
-                 min_delta=2, max_interval=5.0, base=96.0):
+                 min_delta=2, max_interval=5.0, base=96.0,
+                 seed=20260923, bridge=None, sample_interval=1.0):
         self.on_hr = on_hr
         self.on_batt = on_batt
+        self.bridge = bridge or GtpTelemetryBridge(on_hr, on_batt)
         self.throttle = gtp.DeltaThrottle(min_delta, max_interval)
         self.batt_th = gtp.DeltaThrottle(1, 25)
         self.base = base
+        self.seed = seed
+        self.sample_interval = sample_interval
+        self._rng = random.Random(seed)
         self.bpm = 0
         self.batt = 84
         self.frames = 0
@@ -96,41 +113,29 @@ class SimSource:
 
     def _run(self, stop):
         bpm = float(self.base)
-        seq = 0
         t = 0
         while not stop.is_set():
             t = int(t + 1)
             # 平稳随机跳动：小步游走 + 向基准回归
-            bpm += random.uniform(-2, 2) + (self.base - bpm) * 0.05
+            bpm += self._rng.uniform(-2, 2) + (self.base - bpm) * 0.05
             bpm = max(62, min(148, bpm))
             shown = int(round(bpm))
             if self.throttle.should_send(shown):
-                seq += 1
-                frame = gtp.encode_hr(shown, seq=seq & 0xF)
-                try:
-                    d = gtp.unpack(frame)
-                    self.bpm = d["payload"][0]
-                    self.frames += 1
-                    if self.on_hr:
-                        self.on_hr(self.bpm)
-                except gtp.GTPError:
-                    self.crc += 1
+                self.bridge.emit_hr(shown)
+                self.bpm = shown
+                self.frames = self.bridge.stats.frames_received \
+                    if hasattr(self.bridge, "stats") else self.frames + 1
+                self.crc = self.bridge.stats.frames_rejected_crc \
+                    if hasattr(self.bridge, "stats") else self.crc
             else:
                 self.skipped += 1
                 self.bpm = shown
-                if self.on_hr:
-                    self.on_hr(shown)
             if t % 20 == 0:
                 self.batt = max(5, self.batt - 1)
             if self.batt_th.should_send(self.batt, time.time()):
-                frame = gtp.encode_batt(self.batt)
-                try:
-                    gtp.unpack(frame)
-                    if self.on_batt:
-                        self.on_batt(self.batt)
-                except gtp.GTPError:
-                    pass
-            time.sleep(1.0)
+                self.bridge.emit_batt(self.batt)
+            if self.sample_interval:
+                time.sleep(self.sample_interval)
 
 
 class BleHrSource:
@@ -143,9 +148,10 @@ class BleHrSource:
     def __init__(self, on_hr=None, on_batt=None, address=None,
                  name_keywords=("gt5", "gt 5", "huawei", "watch", "hr",
                                 "polar", "magene"),
-                 scan_timeout=8.0, reconnect_delay=5.0):
+                 scan_timeout=8.0, reconnect_delay=5.0, bridge=None):
         self.on_hr = on_hr
         self.on_batt = on_batt
+        self.bridge = bridge or GtpTelemetryBridge(on_hr, on_batt)
         self.address = address          # 指定地址则跳过按名匹配
         self.name_keywords = tuple(k.lower() for k in name_keywords)
         self.scan_timeout = scan_timeout
@@ -158,14 +164,12 @@ class BleHrSource:
             flags = data[0]
             bpm = (int.from_bytes(data[1:3], "little")
                    if flags & 0x01 else data[1])
-            if cb:
-                cb(bpm)
+            self.bridge.emit_hr(bpm)
         return handler
 
     def _wrap_batt(self, cb):
         def handler(_char, data: bytearray):
-            if cb:
-                cb(data[0])
+            self.bridge.emit_batt(data[0])
         return handler
 
     def _match(self, name):
