@@ -13,8 +13,62 @@ import asyncio
 import random
 import threading
 import time
+from dataclasses import dataclass
 
 import gtp
+
+
+@dataclass
+class TelemetryStats:
+    """端到端 GTP 遥测统计。"""
+
+    frames_generated: int = 0
+    frames_sent: int = 0
+    frames_received: int = 0
+    frames_dropped: int = 0
+    frames_corrupted: int = 0
+    frames_rejected_crc: int = 0
+    bytes_sent: int = 0
+
+
+class GtpTelemetryBridge:
+    """所有遥测源进入 HUD 前必须经过的 GTP 编解码桥。"""
+
+    def __init__(self, on_hr=None, on_batt=None, channel=None):
+        self.on_hr = on_hr
+        self.on_batt = on_batt
+        self.channel = channel
+        self.stats = TelemetryStats()
+        self._seq = 0
+
+    def emit_hr(self, bpm, now=None):
+        self._seq = (self._seq + 1) & 0xF
+        frame = gtp.encode_hr(bpm, seq=self._seq, ts=now)
+        return self._deliver(frame, self.on_hr)
+
+    def emit_batt(self, pct, now=None):
+        self._seq = (self._seq + 1) & 0xF
+        frame = gtp.encode_batt(pct, seq=self._seq, ts=now)
+        return self._deliver(frame, self.on_batt)
+
+    def _deliver(self, frame, callback):
+        self.stats.frames_generated += 1
+        self.stats.frames_sent += 1
+        self.stats.bytes_sent += len(frame)
+        received = self.channel(frame) if self.channel else frame
+        if received is None:
+            self.stats.frames_dropped += 1
+            return frame
+        try:
+            decoded = gtp.unpack(received)
+        except gtp.GTPError as exc:
+            if "CRC" in str(exc):
+                self.stats.frames_rejected_crc += 1
+            return frame
+        self.stats.frames_received += 1
+        if callback:
+            callback(decoded["payload"][0])
+        return frame
 
 
 class SimSource:
