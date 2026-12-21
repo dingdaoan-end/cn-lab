@@ -1,0 +1,15 @@
+{
+  "native_equations": 13,
+  "data_tables": 17,
+  "layout_tables": 15,
+  "all_rows_cantSplit": true,
+  "all_data_headers_repeat": true,
+  "three_line_rules_pt": [
+    1.5,
+    0.75,
+    1.5
+  ],
+  "four_equations_structurally_verified": true,
+  "literal_heading_prefixes": 0,
+  "errors": []
+}
