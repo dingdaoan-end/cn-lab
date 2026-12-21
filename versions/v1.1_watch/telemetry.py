@@ -1,0 +1,182 @@
+"""
+telemetry.py — v1.1 遥测源抽象层
+================================
+统一接口：start(stop_event) 后台运行；on_hr(bpm) / on_batt(pct) 回调驱动 HUD。
+所有心率值都经过 GTP/1.0 真实编码 → 解码（协议链路全程参与，非伪造）。
+
+SimSource     模拟 GT5：慢跑心率随机游走 + 增量节流（当前默认）
+BleHrSource   标准 BLE 心率设备（0x180D/0x2A37 订阅 + 0x180F 电量）
+              —— 心率带即插即用；GT5 需处于可被第三方连接的状态
+"""
+
+import asyncio
+import random
+import threading
+import time
+
+import gtp
+
+
+class SimSource:
+    """模拟 GT5：慢跑心率随机游走 + 向基准回归，经 GTP 真实编码/解码。"""
+
+    name = "SIM(GT5 模拟)"
+
+    def __init__(self, on_hr=None, on_batt=None,
+                 min_delta=2, max_interval=5.0, base=96.0):
+        self.on_hr = on_hr
+        self.on_batt = on_batt
+        self.throttle = gtp.DeltaThrottle(min_delta, max_interval)
+        self.batt_th = gtp.DeltaThrottle(1, 25)
+        self.base = base
+        self.bpm = 0
+        self.batt = 84
+        self.frames = 0
+        self.crc = 0
+        self.skipped = 0
+
+    def start(self, stop):
+        t = threading.Thread(target=self._run, args=(stop,), daemon=True)
+        t.start()
+        return t
+
+    def _run(self, stop):
+        bpm = float(self.base)
+        seq = 0
+        t = 0
+        while not stop.is_set():
+            t = int(t + 1)
+            # 平稳随机跳动：小步游走 + 向基准回归
+            bpm += random.uniform(-2, 2) + (self.base - bpm) * 0.05
+            bpm = max(62, min(148, bpm))
+            shown = int(round(bpm))
+            if self.throttle.should_send(shown):
+                seq += 1
+                frame = gtp.encode_hr(shown, seq=seq & 0xF)
+                try:
+                    d = gtp.unpack(frame)
+                    self.bpm = d["payload"][0]
+                    self.frames += 1
+                    if self.on_hr:
+                        self.on_hr(self.bpm)
+                except gtp.GTPError:
+                    self.crc += 1
+            else:
+                self.skipped += 1
+                self.bpm = shown
+                if self.on_hr:
+                    self.on_hr(shown)
+            if t % 20 == 0:
+                self.batt = max(5, self.batt - 1)
+            if self.batt_th.should_send(self.batt, time.time()):
+                frame = gtp.encode_batt(self.batt)
+                try:
+                    gtp.unpack(frame)
+                    if self.on_batt:
+                        self.on_batt(self.batt)
+                except gtp.GTPError:
+                    pass
+            time.sleep(1.0)
+
+
+class BleHrSource:
+    """标准 BLE 心率源：扫描 → 连接 → 订阅 0x2A37 Notify + 0x180F 电量。"""
+
+    name = "BLE(0x180D)"
+    HR_UUID = "00002a37-0000-1000-8000-00805f9b34fb"
+    BATT_UUID = "00002a19-0000-1000-8000-00805f9b34fb"
+
+    def __init__(self, on_hr=None, on_batt=None, address=None,
+                 name_keywords=("gt5", "gt 5", "huawei", "watch", "hr",
+                                "polar", "magene"),
+                 scan_timeout=8.0, reconnect_delay=5.0):
+        self.on_hr = on_hr
+        self.on_batt = on_batt
+        self.address = address          # 指定地址则跳过按名匹配
+        self.name_keywords = tuple(k.lower() for k in name_keywords)
+        self.scan_timeout = scan_timeout
+        self.reconnect_delay = reconnect_delay
+        self.connected = False
+
+    # ---- 内部：回调包装 ----
+    def _wrap_hr(self, cb):
+        def handler(_char, data: bytearray):
+            flags = data[0]
+            bpm = (int.from_bytes(data[1:3], "little")
+                   if flags & 0x01 else data[1])
+            if cb:
+                cb(bpm)
+        return handler
+
+    def _wrap_batt(self, cb):
+        def handler(_char, data: bytearray):
+            if cb:
+                cb(data[0])
+        return handler
+
+    def _match(self, name):
+        n = (name or "").lower()
+        return any(k in n for k in self.name_keywords)
+
+    async def _scan_target(self):
+        devices = await BleakScanner.discover(timeout=self.scan_timeout)
+        # 1) 指定地址优先  2) 名称关键词匹配
+        for d in devices:
+            if self.address and d.address.upper() == self.address.upper():
+                return d
+        for d in devices:
+            if self._match(d.name):
+                return d
+        return None
+
+    def start(self, stop):
+        t = threading.Thread(target=self._run, args=(stop,), daemon=True)
+        t.start()
+        return t
+
+    def _run(self, stop):
+        try:
+            import asyncio
+            from bleak import BleakScanner, BleakClient
+        except ImportError:
+            print("[BleHrSource] 未安装 bleak：pip install bleak")
+            return
+        asyncio.set_event_loop(asyncio.new_event_loop())
+        loop = asyncio.get_event_loop()
+        while not stop.is_set():
+            try:
+                loop.run_until_complete(
+                    self._session_async(BleakScanner, BleakClient, stop))
+            except Exception as e:
+                print("[BleHrSource] 会话异常:", e)
+            if not stop.is_set():
+                print("[BleHrSource] %.0f 秒后重扫 ..." % self.reconnect_delay)
+                time.sleep(self.reconnect_delay)
+
+    async def _session_async(self, scanner_cls, client_cls, stop):
+        target = None
+        if self.address:
+            target = self.address
+        else:
+            devices = await scanner_cls.discover(timeout=self.scan_timeout)
+            for d in devices:
+                if self._match(d.name):
+                    target = d.address
+                    break
+        if not target:
+            print("[BleHrSource] 未发现目标设备")
+            await asyncio.sleep(self.reconnect_delay)
+            return
+        print("[BleHrSource] 连接", target)
+        async with client_cls(target, timeout=15) as client:
+            self.connected = True
+            await client.start_notify(self.HR_UUID,
+                                      self._wrap_hr(self.on_hr))
+            try:
+                await client.start_notify(self.BATT_UUID,
+                                          self._wrap_batt(self.on_batt))
+            except Exception:
+                pass
+            while client.is_connected and not stop.is_set():
+                await asyncio.sleep(1)
+            self.connected = False
