@@ -1,0 +1,4 @@
+case,nat_aging_s,heartbeat_s,duration_s,nat_expirations,reverse_dropped_nat,probes_rx,reconnects,mean_reconnect_ms,max_outage_s
+nat15s_hbt8s,15.0,8.0,20.0,0,0,40,0,0.0,0.0
+nat15s_hbt18s_fail,15.0,18.0,20.0,1,0,37,1,1.327,1.502
+nat30s_hbt8s,30.0,8.0,32.0,0,0,61,1,1.479,0.0

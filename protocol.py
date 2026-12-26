@@ -32,10 +32,19 @@ import time
 
 MAGIC = b"VR"
 MAGIC_XF = b"XF"
+MAGIC_GT = b"GT"
+MAGIC_FB = b"FB"
+MAGIC_SE = b"SE"
+
 HEADER = struct.Struct("!2sIHHHQ")
 HEADER_SIZE = HEADER.size  # 20
 XF_HEADER = struct.Struct("!2sIHHHHIH")
 XF_HEADER_SIZE = XF_HEADER.size  # 20
+# 成员 3：高优遥测/控制包 20 B 头（magic, seq, flags, payload_len, send_ts_us, bpm）
+# 配合 44 B 载荷（含 11 B GTP/1.0 帧）构成精确 64 B UDP 载荷（线上 92 B IPv4/UDP）
+GT_HEADER = struct.Struct("!2sIHHQH")
+GT_HEADER_SIZE = GT_HEADER.size  # 20
+GT_DEFAULT_UDP_BYTES = 64
 
 MAX_DATAGRAM = 60000
 MAX_PAYLOAD = MAX_DATAGRAM - HEADER_SIZE
@@ -81,15 +90,59 @@ def defragment(datagram):
     return frame_id, total, seq, payload_len, ts_ms, payload
 
 
+def make_gt_packet(seq, bpm=80, flags=0, gtp_payload=b"", send_ts_us=None,
+                   pad_to=GT_DEFAULT_UDP_BYTES):
+    """Pack a high-priority telemetry/control UDP datagram (default 64 B UDP)."""
+    ts_us = int(time.perf_counter() * 1_000_000) if send_ts_us is None else int(send_ts_us)
+    body = bytes(gtp_payload)
+    min_body = max(len(body), max(0, pad_to - GT_HEADER_SIZE))
+    padded = body.ljust(min_body, b"\x00")
+    hdr = GT_HEADER.pack(
+        MAGIC_GT,
+        int(seq) & 0xFFFFFFFF,
+        int(flags) & 0xFFFF,
+        len(body),
+        ts_us & 0xFFFFFFFFFFFFFFFF,
+        int(bpm) & 0xFFFF,
+    )
+    return hdr + padded
+
+
+def parse_gt_packet(datagram):
+    """Parse a GT telemetry/control datagram."""
+    if len(datagram) < GT_HEADER_SIZE:
+        return None
+    magic, seq, flags, payload_len, send_ts_us, bpm = GT_HEADER.unpack(
+        datagram[:GT_HEADER_SIZE])
+    if magic != MAGIC_GT or payload_len > len(datagram) - GT_HEADER_SIZE:
+        return None
+    return {
+        "seq": seq,
+        "flags": flags,
+        "payload_len": payload_len,
+        "send_ts_us": send_ts_us,
+        "bpm": bpm,
+        "payload": datagram[GT_HEADER_SIZE:GT_HEADER_SIZE + payload_len],
+    }
+
+
 def header_kind(datagram):
-    """Return 'vr', 'xf', or None. Distinguishes the old 20 B header from XF."""
-    if len(datagram) < HEADER_SIZE:
+    """Return 'vr', 'xf', 'gt', 'fb', 'se', or None."""
+    if len(datagram) < 16:
         return None
     magic = datagram[:2]
+    if magic == MAGIC_SE:
+        return "se"
+    if len(datagram) < HEADER_SIZE:
+        return None
     if magic == MAGIC:
         return "vr"
     if magic == MAGIC_XF:
         return "xf"
+    if magic == MAGIC_GT:
+        return "gt"
+    if magic == MAGIC_FB:
+        return "fb"
     return None
 
 
@@ -201,17 +254,31 @@ def encode_frame(frame_id, frame_bytes, ts_ms, group_size=0, interleave=False,
     return source + parity
 
 
+from collections import deque as _deque
+
+
 class FrameAssembler:
     """Reassemble VR source shards and XF parity, recover one erasure per group."""
 
-    def __init__(self, timeout=DEFAULT_FRAME_TIMEOUT):
+    def __init__(self, timeout=DEFAULT_FRAME_TIMEOUT, completed_history=256):
         self.timeout = timeout
         self.frames = {}
+        self._recent_done = _deque(maxlen=completed_history)
+        self._recent_done_set = set()
         self.completed = 0
         self.timed_out = 0
         self.groups_seen = 0
         self.groups_multi_erasure = 0
         self.recovered_shards = 0
+
+    def _mark_done(self, frame_id):
+        if frame_id in self._recent_done_set:
+            return
+        if len(self._recent_done) == self._recent_done.maxlen:
+            old = self._recent_done.popleft()
+            self._recent_done_set.discard(old)
+        self._recent_done.append(frame_id)
+        self._recent_done_set.add(frame_id)
 
     def push(self, datagram, now=None):
         """Ingest one datagram. Return (frame_id, jpeg_bytes, ts_ms) or None."""
@@ -222,6 +289,8 @@ class FrameAssembler:
             if parsed is None:
                 return None
             frame_id, total, seq, payload_len, ts_ms, payload = parsed
+            if frame_id in self._recent_done_set:
+                return None
             entry = self._entry(frame_id, now)
             if entry["total"] is None:
                 entry["total"] = total
@@ -231,6 +300,9 @@ class FrameAssembler:
                 if entry["payload_len"] is None:
                     entry["payload_len"] = payload_len
                 elif payload_len != entry["payload_len"]:
+                    return None
+            else:
+                if entry["payload_len"] is not None and payload_len > entry["payload_len"]:
                     return None
             entry["ts_ms"] = ts_ms
             entry["shards"][seq] = payload
@@ -245,6 +317,8 @@ class FrameAssembler:
                 return None
             payload = datagram[XF_HEADER_SIZE:XF_HEADER_SIZE + parsed["payload_len"]]
             frame_id = parsed["frame_id"]
+            if frame_id in self._recent_done_set:
+                return None
             entry = self._entry(frame_id, now)
             if entry["total"] is None:
                 entry["total"] = parsed["total"]
@@ -331,6 +405,7 @@ class FrameAssembler:
         self.completed += 1
         ts_ms = entry["ts_ms"]
         del self.frames[frame_id]
+        self._mark_done(frame_id)
         return frame_id, jpeg, ts_ms
 
     def _recover(self, entry):
@@ -348,6 +423,9 @@ class FrameAssembler:
             present = [entry["shards"][seq]
                        for seq in range(first, first + gm)
                        if seq in entry["shards"]]
+            # Guard against adversarial oversized shards before XOR
+            if len(meta["block"]) > payload_len or any(len(b) > payload_len for b in present):
+                continue
             recovered = xor_blocks(present + [meta["block"]], payload_len)
             seq = missing[0]
             if seq < total - 1:

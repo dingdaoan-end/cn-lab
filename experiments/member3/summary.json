@@ -1,0 +1,349 @@
+{
+  "s_max_theory_ms": 1.1424,
+  "duration_s": 3.0,
+  "pcap_dscp_audit": {
+    "pcap_path": "/home/antigravity/wheha/cn-lab/experiments/pcaps/m3_dscp_qos.pcap",
+    "pcap_bytes": 427504,
+    "pcap_version": "2.4",
+    "linktype": 1,
+    "total_eth_frames": 332,
+    "ipv4_pkts": 332,
+    "udp_or_frag_pkts": 332,
+    "ip_fragments_total": 0,
+    "mf_set_pkts": 0,
+    "non_zero_offset_pkts": 0,
+    "df_set_pkts": 332,
+    "fragmented_datagrams": 0,
+    "frags_per_datagram_min": 0,
+    "frags_per_datagram_max": 0,
+    "max_ip_tot_len": 1428,
+    "min_ip_tot_len": 92,
+    "dscp_tos_counts": {
+      "0x00": 296,
+      "0xb8": 36
+    },
+    "app_magic_counts": {
+      "VR": 296,
+      "GT": 36
+    },
+    "sample_headers": [
+      {
+        "ts": 1798278240.989938,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38514,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990026,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38515,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.99005,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38516,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990103,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38517,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990117,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38518,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990145,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38519,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990162,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38520,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990184,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38521,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990216,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38522,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990309,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38523,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.99056,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38524,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798278240.990597,
+        "src": "10.10.1.2",
+        "dst": "10.10.1.1",
+        "ip_id": 38525,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": true,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9703,
+        "app_magic": "VR"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "ctrl_hz": 10,
+      "queue_mode": "fifo",
+      "ctrl_count": 30,
+      "queue_mean_ms": 19.781,
+      "queue_p50_ms": 15.332,
+      "queue_p95_ms": 37.885,
+      "queue_p99_ms": 39.499,
+      "queue_max_ms": 39.945,
+      "queue_jitter_sd_ms": 12.0,
+      "e2e_p99_ms": 39.815,
+      "peak_backlog_kb": 51.423,
+      "tos_observed": {
+        "0x00": 2220,
+        "0xb8": 30
+      }
+    },
+    {
+      "ctrl_hz": 10,
+      "queue_mode": "strict_priority",
+      "ctrl_count": 30,
+      "queue_mean_ms": 0.41,
+      "queue_p50_ms": 0.43,
+      "queue_p95_ms": 0.988,
+      "queue_p99_ms": 1.011,
+      "queue_max_ms": 1.018,
+      "queue_jitter_sd_ms": 0.34,
+      "e2e_p99_ms": 2.251,
+      "peak_backlog_kb": 51.391,
+      "tos_observed": {
+        "0x00": 2220,
+        "0xb8": 30
+      }
+    },
+    {
+      "ctrl_hz": 100,
+      "queue_mode": "fifo",
+      "ctrl_count": 301,
+      "queue_mean_ms": 17.653,
+      "queue_p50_ms": 17.872,
+      "queue_p95_ms": 38.615,
+      "queue_p99_ms": 40.493,
+      "queue_max_ms": 41.083,
+      "queue_jitter_sd_ms": 13.2,
+      "e2e_p99_ms": 41.217,
+      "peak_backlog_kb": 51.776,
+      "tos_observed": {
+        "0x00": 2220,
+        "0xb8": 301
+      }
+    },
+    {
+      "ctrl_hz": 100,
+      "queue_mode": "strict_priority",
+      "ctrl_count": 301,
+      "queue_mean_ms": 0.526,
+      "queue_p50_ms": 0.57,
+      "queue_p95_ms": 1.019,
+      "queue_p99_ms": 1.041,
+      "queue_max_ms": 1.054,
+      "queue_jitter_sd_ms": 0.383,
+      "e2e_p99_ms": 1.822,
+      "peak_backlog_kb": 51.868,
+      "tos_observed": {
+        "0x00": 2220,
+        "0xb8": 301
+      }
+    },
+    {
+      "ctrl_hz": 500,
+      "queue_mode": "fifo",
+      "ctrl_count": 1501,
+      "queue_mean_ms": 18.006,
+      "queue_p50_ms": 17.635,
+      "queue_p95_ms": 39.001,
+      "queue_p99_ms": 40.935,
+      "queue_max_ms": 41.242,
+      "queue_jitter_sd_ms": 13.219,
+      "e2e_p99_ms": 41.584,
+      "peak_backlog_kb": 51.868,
+      "tos_observed": {
+        "0x00": 2220,
+        "0xb8": 1501
+      }
+    },
+    {
+      "ctrl_hz": 500,
+      "queue_mode": "strict_priority",
+      "ctrl_count": 1501,
+      "queue_mean_ms": 0.517,
+      "queue_p50_ms": 0.547,
+      "queue_p95_ms": 1.02,
+      "queue_p99_ms": 1.055,
+      "queue_max_ms": 2.796,
+      "queue_jitter_sd_ms": 0.39,
+      "e2e_p99_ms": 1.891,
+      "peak_backlog_kb": 51.96,
+      "tos_observed": {
+        "0x00": 2220,
+        "0xb8": 1501
+      }
+    },
+    {
+      "ctrl_hz": 1000,
+      "queue_mode": "fifo",
+      "ctrl_count": 3001,
+      "queue_mean_ms": 18.429,
+      "queue_p50_ms": 18.016,
+      "queue_p95_ms": 38.847,
+      "queue_p99_ms": 40.413,
+      "queue_max_ms": 41.537,
+      "queue_jitter_sd_ms": 12.877,
+      "e2e_p99_ms": 41.292,
+      "peak_backlog_kb": 52.144,
+      "tos_observed": {
+        "0x00": 2220,
+        "0xb8": 3001
+      }
+    },
+    {
+      "ctrl_hz": 1000,
+      "queue_mode": "strict_priority",
+      "ctrl_count": 3001,
+      "queue_mean_ms": 0.521,
+      "queue_p50_ms": 0.576,
+      "queue_p95_ms": 1.04,
+      "queue_p99_ms": 1.083,
+      "queue_max_ms": 2.82,
+      "queue_jitter_sd_ms": 0.385,
+      "e2e_p99_ms": 2.173,
+      "peak_backlog_kb": 52.144,
+      "tos_observed": {
+        "0x00": 2220,
+        "0xb8": 3001
+      }
+    }
+  ],
+  "overload_boundary": [
+    {
+      "high_hz": 1000,
+      "high_rate_mbps": 0.736,
+      "high_p99_ms": 1.068,
+      "high_max_ms": 1.07,
+      "low_dropped": 0
+    },
+    {
+      "high_hz": 5000,
+      "high_rate_mbps": 3.68,
+      "high_p99_ms": 4.017,
+      "high_max_ms": 4.676,
+      "low_dropped": 55
+    },
+    {
+      "high_hz": 12000,
+      "high_rate_mbps": 8.832,
+      "high_p99_ms": 2.46,
+      "high_max_ms": 2.85,
+      "low_dropped": 21
+    }
+  ]
+}

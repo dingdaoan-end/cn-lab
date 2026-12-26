@@ -152,6 +152,23 @@ python3 experiments/member4_xf_eval.py
 
 实验记录见 [`experiments/member4_results.md`](experiments/member4_results.md)。
 
+## 全模块整合（`full-integration` 分支：成员 1~6 全链路闭环）
+
+在保留上述全部旧入口兼容的前提下，已整合帧内步进发包器（`pacer.py`）、DSCP 与非抢占严格优先级双队列（`qos.py`）、EWMA 反向反馈源—信道联合自适应（`adaptive.py`）、AEAD ChaCha20-Poly1305 流加密与 HUD 隐私脱敏（`security.py`）、云端 429 指数退避与熔断（`brain_api.py`）以及五节点 Linux `netns + veth` 虚拟实验拓扑（`experiments/netns_topo.py`）。
+
+```bash
+# 全功能中继联调示例（无摄像头可用 --source synthetic --headless）
+python3 relay_server.py --port 9600 --prio-queue
+python3 display_main.py --relay 127.0.0.1:9600 --room demo --adaptive-feedback --encrypt chacha20 --privacy-mask
+python3 glasses_main.py --source synthetic --relay 127.0.0.1:9600 --room demo --fps 20 --pacer-alpha 0.92 --dscp --telemetry-hz 20 --adaptive --encrypt chacha20
+
+# 运行全量测试（含独立盲测套件，共 59 项）
+python3 -m unittest test_xf_fec.py test_all_modules.py test_blind_audit.py -v
+python3 -m unittest discover -s versions/v1.1_watch -p "test_*.py" -v
+```
+
+完整六人实测汇总、图表与 Wireshark `.pcap` 清单见 [`experiments/full_integration_report.md`](experiments/full_integration_report.md)。
+
 ## API Key 安全说明
 
 真实 Key 放在 `config_local.py`（已被 .gitignore 忽略）或环境变量 `ZHIPU_API_KEY`，

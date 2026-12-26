@@ -1,0 +1,3 @@
+system,decode_fps,decoded_frames,tail_drop_rate_pct,peak_backlog_kb,ctrl_queue_p99_ms,ctrl_e2e_p99_ms,fec_recovered_shards,adaptive_switches,fb_forwarded,encrypted_pkts,auth_failures,cloud_429_fallback_ok
+baseline,0.12,2,14.528,44.118,31.574,32.49,0,0,0,0,0,3
+integrated,19.25,308,0.0,15.373,0.981,3.333,135,3,80,12929,0,3

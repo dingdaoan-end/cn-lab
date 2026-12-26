@@ -1,0 +1,7 @@
+cipher,privacy_mask,per_pkt_overhead_bytes,inner_max_datagram,outer_max_udp_bytes,ipv4_frag_triggered,shards_50kB,budget_37_delta_pkts,wire_bytes_per_frame,wire_mbps_20fps,cpu_encrypt_ms,cpu_decrypt_ms,cpu_privacy_mask_ms,total_added_latency_ms,tamper_reject_rate
+none,False,0,1400,1400,False,37,0,51776,8.284,0.004,0.012,0.0,0.016,0.0
+none,True,0,1400,1400,False,37,0,51776,8.284,0.006,0.013,1.167,1.185,0.0
+xor,False,16,1384,1400,False,37,0,52368,8.379,3.01,2.873,0.001,5.885,0.0
+xor,True,16,1384,1400,False,37,0,52368,8.379,3.706,3.065,1.769,8.541,0.0
+chacha20,False,32,1368,1400,False,38,1,53040,8.486,0.195,0.181,0.001,0.376,1.0
+chacha20,True,32,1368,1400,False,38,1,53040,8.486,0.345,0.302,1.376,2.022,1.0
