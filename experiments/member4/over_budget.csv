@@ -1,0 +1,4 @@
+loss_kind,target_p,scheme,G,interleave,rate_limit,theory_success_iid,frames,decoded,decode_fail,success_ratio,opencv_decode_fps,elapsed_s,packets_sent,n_source,k_parity,groups,multi_erasure_groups,multi_erasure_ratio,cpu_encode_s,cpu_recover_s,cpu_jpeg_decode_s,rate_limit_drops,seen,dropped,measured_loss,mean_burst,bursts
+none,0.0,none,0,False,True,1.0,400,400,0,1.0,20.0,20.755296379000015,14800,37,0,0,0,0.0,0.017983912000204327,0.11050362201308417,0.4157153539988485,0,14800,0,0.0,0.0,0
+none,0.0,G4,4,False,True,1.0,400,400,0,1.0,20.0,20.758039069999995,18800,37,10,4000,0,0.0,0.07589414799997485,0.20438998200472724,0.44785617500019725,961,18800,0,0.0,0.0,0
+none,0.0,G4+IL,4,True,True,1.0,400,400,0,1.0,20.0,20.755961312999943,18800,37,10,4000,0,0.0,0.07012021600007756,0.16665696699647015,0.42592021700011173,960,18800,0,0.0,0.0,0

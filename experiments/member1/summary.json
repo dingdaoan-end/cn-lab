@@ -1,0 +1,534 @@
+{
+  "capabilities": {
+    "kernel_release": "6.18.65",
+    "uid_in_ns": 0,
+    "ip_bin": "/usr/sbin/ip",
+    "tc_bin": "/usr/sbin/tc",
+    "iptables_bin": "/usr/sbin/iptables",
+    "veth": true,
+    "pfifo": true,
+    "fq_codel": true,
+    "sch_netem": false,
+    "sch_prio": false,
+    "sch_tbf": false,
+    "iptables_nat": true
+  },
+  "connectivity": {
+    "r1": {
+      "ip": "10.10.1.1",
+      "ok": true,
+      "summary": "rtt min/avg/max/mdev = 0.034/0.072/0.111/0.038 ms"
+    },
+    "s1": {
+      "ip": "10.10.2.2",
+      "ok": true,
+      "summary": "rtt min/avg/max/mdev = 0.043/0.069/0.095/0.026 ms"
+    },
+    "h2": {
+      "ip": "10.10.3.2",
+      "ok": true,
+      "summary": "rtt min/avg/max/mdev = 0.053/0.069/0.085/0.016 ms"
+    },
+    "s2": {
+      "ip": "10.10.3.3",
+      "ok": true,
+      "summary": "rtt min/avg/max/mdev = 0.055/0.066/0.078/0.011 ms"
+    }
+  },
+  "pcap_60kB": {
+    "pcap_path": "/home/antigravity/wheha/cn-lab/experiments/pcaps/m1_60kB_ipv4_frag.pcap",
+    "pcap_bytes": 258952,
+    "pcap_version": "2.4",
+    "linktype": 1,
+    "total_eth_frames": 174,
+    "ipv4_pkts": 170,
+    "udp_or_frag_pkts": 170,
+    "ip_fragments_total": 170,
+    "mf_set_pkts": 165,
+    "non_zero_offset_pkts": 165,
+    "df_set_pkts": 0,
+    "fragmented_datagrams": 5,
+    "frags_per_datagram_min": 34,
+    "frags_per_datagram_max": 34,
+    "max_ip_tot_len": 1500,
+    "min_ip_tot_len": 1208,
+    "dscp_tos_counts": {
+      "0x00": 170
+    },
+    "app_magic_counts": {
+      "VR": 5
+    },
+    "sample_headers": [
+      {
+        "ts": 1798277851.215069,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 0,
+        "dst_port": 9510,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277851.215133,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 1480,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215203,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 2960,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215322,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 4440,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215338,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 5920,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.21537,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 7400,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215383,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 8880,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215428,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 10360,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215443,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 11840,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215463,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 13320,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215485,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 14800,
+        "dst_port": null,
+        "app_magic": null
+      },
+      {
+        "ts": 1798277851.215502,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3618,
+        "tot_len": 1500,
+        "tos": "0x00",
+        "df": false,
+        "mf": true,
+        "frag_offset": 16280,
+        "dst_port": null,
+        "app_magic": null
+      }
+    ]
+  },
+  "pcap_1400B": {
+    "pcap_path": "/home/antigravity/wheha/cn-lab/experiments/pcaps/m1_1400B_app_frag.pcap",
+    "pcap_bytes": 264454,
+    "pcap_version": "2.4",
+    "linktype": 1,
+    "total_eth_frames": 185,
+    "ipv4_pkts": 185,
+    "udp_or_frag_pkts": 185,
+    "ip_fragments_total": 0,
+    "mf_set_pkts": 0,
+    "non_zero_offset_pkts": 0,
+    "df_set_pkts": 0,
+    "fragmented_datagrams": 0,
+    "frags_per_datagram_min": 0,
+    "frags_per_datagram_max": 0,
+    "max_ip_tot_len": 1428,
+    "min_ip_tot_len": 368,
+    "dscp_tos_counts": {
+      "0x00": 185
+    },
+    "app_magic_counts": {
+      "VR": 185
+    },
+    "sample_headers": [
+      {
+        "ts": 1798277853.389584,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3985,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.389801,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3986,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.389879,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3987,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.389987,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3988,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.390004,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3989,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.390038,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3990,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.390051,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3991,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.390071,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3992,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.390106,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3993,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.390125,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3994,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.390138,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3995,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      },
+      {
+        "ts": 1798277853.390163,
+        "src": "10.10.1.2",
+        "dst": "10.10.3.2",
+        "ip_id": 3996,
+        "tot_len": 1428,
+        "tos": "0x00",
+        "df": false,
+        "mf": false,
+        "frag_offset": 0,
+        "dst_port": 9511,
+        "app_magic": "VR"
+      }
+    ]
+  },
+  "fragmentation_rows": [
+    {
+      "mode": "ipv4_frag_60000B",
+      "n_units": 34,
+      "target_loss": 0.0,
+      "measured_loss": 0.0,
+      "frames": 120,
+      "decoded_frames": 120,
+      "measured_flr": 0.0,
+      "theory_flr": 0.0,
+      "effective_fps_at_20": 20.0,
+      "mf_fragments_seen": 3960
+    },
+    {
+      "mode": "app_frag_1400B",
+      "n_units": 37,
+      "target_loss": 0.0,
+      "measured_loss": 0.0,
+      "frames": 120,
+      "decoded_frames": 120,
+      "measured_flr": 0.0,
+      "theory_flr": 0.0,
+      "effective_fps_at_20": 20.0,
+      "mf_fragments_seen": 0
+    },
+    {
+      "mode": "ipv4_frag_60000B",
+      "n_units": 34,
+      "target_loss": 0.01,
+      "measured_loss": 0.00882,
+      "frames": 120,
+      "decoded_frames": 90,
+      "measured_flr": 0.25,
+      "theory_flr": 0.28945,
+      "effective_fps_at_20": 15.0,
+      "mf_fragments_seen": 3960
+    },
+    {
+      "mode": "app_frag_1400B",
+      "n_units": 37,
+      "target_loss": 0.01,
+      "measured_loss": 0.00923,
+      "frames": 120,
+      "decoded_frames": 86,
+      "measured_flr": 0.28333,
+      "theory_flr": 0.31055,
+      "effective_fps_at_20": 14.333,
+      "mf_fragments_seen": 0
+    },
+    {
+      "mode": "ipv4_frag_60000B",
+      "n_units": 34,
+      "target_loss": 0.02,
+      "measured_loss": 0.02083,
+      "frames": 120,
+      "decoded_frames": 19,
+      "measured_flr": 0.84167,
+      "theory_flr": 0.49686,
+      "effective_fps_at_20": 3.167,
+      "mf_fragments_seen": 3960
+    },
+    {
+      "mode": "app_frag_1400B",
+      "n_units": 37,
+      "target_loss": 0.02,
+      "measured_loss": 0.0214,
+      "frames": 120,
+      "decoded_frames": 59,
+      "measured_flr": 0.50833,
+      "theory_flr": 0.52645,
+      "effective_fps_at_20": 9.833,
+      "mf_fragments_seen": 0
+    },
+    {
+      "mode": "ipv4_frag_60000B",
+      "n_units": 34,
+      "target_loss": 0.05,
+      "measured_loss": 0.04828,
+      "frames": 120,
+      "decoded_frames": 0,
+      "measured_flr": 1.0,
+      "theory_flr": 0.82518,
+      "effective_fps_at_20": 0.0,
+      "mf_fragments_seen": 3960
+    },
+    {
+      "mode": "app_frag_1400B",
+      "n_units": 37,
+      "target_loss": 0.05,
+      "measured_loss": 0.05225,
+      "frames": 120,
+      "decoded_frames": 15,
+      "measured_flr": 0.875,
+      "theory_flr": 0.85011,
+      "effective_fps_at_20": 2.5,
+      "mf_fragments_seen": 0
+    }
+  ],
+  "platform_comparison": [
+    {
+      "platform": "Python DES (Round 1-3)",
+      "kernel_stack": "None (discrete-event model)",
+      "real_ipv4_frag_pcap": "No (modeled N=34/37)",
+      "runtime_cost": "~1-3 s / 1000 frames",
+      "fidelity_limit": "Infinite buffer & idealized IID/clock assumptions",
+      "p2_flr_1400B": 0.545
+    },
+    {
+      "platform": "Linux netns + veth (This 5-Node Testbed)",
+      "kernel_stack": "Real Linux 6.18.65 IPv4/UDP/veth/iptables",
+      "real_ipv4_frag_pcap": "Yes (AF_PACKET Wireshark .pcap; MF=1 verified)",
+      "runtime_cost": "Real-time / accelerated wall-clock",
+      "fidelity_limit": "No sch_netem/sch_prio in container kernel -> R1 gateway engine",
+      "p2_flr_1400B": 0.50833
+    },
+    {
+      "platform": "Mininet (netns + OVS + tc)",
+      "kernel_stack": "Real Linux kernel + Open vSwitch + tc netem/prio",
+      "real_ipv4_frag_pcap": "Yes (tcpdump/Wireshark on OVS/veth)",
+      "runtime_cost": "Real-time (requires root + sch_netem kernel)",
+      "fidelity_limit": "Shares host CPU; high-rate timing jitter under load",
+      "p2_flr_1400B": null
+    },
+    {
+      "platform": "ns-3 (Discrete Packet Simulator)",
+      "kernel_stack": "Simulated L1/L2 (802.11 MAC/PHY, Rayleigh fading)",
+      "real_ipv4_frag_pcap": "Yes (synthetic PCAP export)",
+      "runtime_cost": "High (C++ compilation + event-level PHY overhead)",
+      "fidelity_limit": "Does not run production Python OpenCV/socket code directly",
+      "p2_flr_1400B": null
+    }
+  ]
+}

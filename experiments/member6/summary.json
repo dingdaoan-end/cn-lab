@@ -1,0 +1,411 @@
+{
+  "iptables_nat_verified": true,
+  "nat_keepalive": [
+    {
+      "case": "nat15s_hbt8s",
+      "nat_aging_s": 15.0,
+      "heartbeat_s": 8.0,
+      "duration_s": 20.0,
+      "nat_expirations": 0,
+      "reverse_dropped_nat": 0,
+      "probes_rx": 40,
+      "reconnects": 0,
+      "mean_reconnect_ms": 0.0,
+      "max_outage_s": 0.0
+    },
+    {
+      "case": "nat15s_hbt18s_fail",
+      "nat_aging_s": 15.0,
+      "heartbeat_s": 18.0,
+      "duration_s": 20.0,
+      "nat_expirations": 1,
+      "reverse_dropped_nat": 0,
+      "probes_rx": 37,
+      "reconnects": 1,
+      "mean_reconnect_ms": 1.327,
+      "max_outage_s": 1.502
+    },
+    {
+      "case": "nat30s_hbt8s",
+      "nat_aging_s": 30.0,
+      "heartbeat_s": 8.0,
+      "duration_s": 32.0,
+      "nat_expirations": 0,
+      "reverse_dropped_nat": 0,
+      "probes_rx": 61,
+      "reconnects": 1,
+      "mean_reconnect_ms": 1.479,
+      "max_outage_s": 0.0
+    }
+  ],
+  "multiviewer_scaling": [
+    {
+      "viewers": 1,
+      "frames": 40,
+      "expected_pkts": 1480,
+      "received_pkts": 1480,
+      "delivery_ratio": 1.0,
+      "relay_egress_mbps": 8.49,
+      "theoretical_egress_mbps": 8.28
+    },
+    {
+      "viewers": 2,
+      "frames": 40,
+      "expected_pkts": 2960,
+      "received_pkts": 2960,
+      "delivery_ratio": 1.0,
+      "relay_egress_mbps": 16.97,
+      "theoretical_egress_mbps": 16.57
+    },
+    {
+      "viewers": 4,
+      "frames": 40,
+      "expected_pkts": 5920,
+      "received_pkts": 5920,
+      "delivery_ratio": 1.0,
+      "relay_egress_mbps": 33.94,
+      "theoretical_egress_mbps": 33.14
+    },
+    {
+      "viewers": 8,
+      "frames": 40,
+      "expected_pkts": 11840,
+      "received_pkts": 11840,
+      "delivery_ratio": 1.0,
+      "relay_egress_mbps": 67.86,
+      "theoretical_egress_mbps": 66.27
+    },
+    {
+      "viewers": 16,
+      "frames": 40,
+      "expected_pkts": 23680,
+      "received_pkts": 23680,
+      "delivery_ratio": 1.0,
+      "relay_egress_mbps": 135.8,
+      "theoretical_egress_mbps": 132.55
+    }
+  ],
+  "encryption_privacy": [
+    {
+      "cipher": "none",
+      "privacy_mask": false,
+      "per_pkt_overhead_bytes": 0,
+      "inner_max_datagram": 1400,
+      "outer_max_udp_bytes": 1400,
+      "ipv4_frag_triggered": false,
+      "shards_50kB": 37,
+      "budget_37_delta_pkts": 0,
+      "wire_bytes_per_frame": 51776,
+      "wire_mbps_20fps": 8.284,
+      "cpu_encrypt_ms": 0.004,
+      "cpu_decrypt_ms": 0.012,
+      "cpu_privacy_mask_ms": 0.0,
+      "total_added_latency_ms": 0.016,
+      "tamper_reject_rate": 0.0
+    },
+    {
+      "cipher": "none",
+      "privacy_mask": true,
+      "per_pkt_overhead_bytes": 0,
+      "inner_max_datagram": 1400,
+      "outer_max_udp_bytes": 1400,
+      "ipv4_frag_triggered": false,
+      "shards_50kB": 37,
+      "budget_37_delta_pkts": 0,
+      "wire_bytes_per_frame": 51776,
+      "wire_mbps_20fps": 8.284,
+      "cpu_encrypt_ms": 0.006,
+      "cpu_decrypt_ms": 0.013,
+      "cpu_privacy_mask_ms": 1.167,
+      "total_added_latency_ms": 1.185,
+      "tamper_reject_rate": 0.0
+    },
+    {
+      "cipher": "xor",
+      "privacy_mask": false,
+      "per_pkt_overhead_bytes": 16,
+      "inner_max_datagram": 1384,
+      "outer_max_udp_bytes": 1400,
+      "ipv4_frag_triggered": false,
+      "shards_50kB": 37,
+      "budget_37_delta_pkts": 0,
+      "wire_bytes_per_frame": 52368,
+      "wire_mbps_20fps": 8.379,
+      "cpu_encrypt_ms": 3.01,
+      "cpu_decrypt_ms": 2.873,
+      "cpu_privacy_mask_ms": 0.001,
+      "total_added_latency_ms": 5.885,
+      "tamper_reject_rate": 0.0
+    },
+    {
+      "cipher": "xor",
+      "privacy_mask": true,
+      "per_pkt_overhead_bytes": 16,
+      "inner_max_datagram": 1384,
+      "outer_max_udp_bytes": 1400,
+      "ipv4_frag_triggered": false,
+      "shards_50kB": 37,
+      "budget_37_delta_pkts": 0,
+      "wire_bytes_per_frame": 52368,
+      "wire_mbps_20fps": 8.379,
+      "cpu_encrypt_ms": 3.706,
+      "cpu_decrypt_ms": 3.065,
+      "cpu_privacy_mask_ms": 1.769,
+      "total_added_latency_ms": 8.541,
+      "tamper_reject_rate": 0.0
+    },
+    {
+      "cipher": "chacha20",
+      "privacy_mask": false,
+      "per_pkt_overhead_bytes": 32,
+      "inner_max_datagram": 1368,
+      "outer_max_udp_bytes": 1400,
+      "ipv4_frag_triggered": false,
+      "shards_50kB": 38,
+      "budget_37_delta_pkts": 1,
+      "wire_bytes_per_frame": 53040,
+      "wire_mbps_20fps": 8.486,
+      "cpu_encrypt_ms": 0.195,
+      "cpu_decrypt_ms": 0.181,
+      "cpu_privacy_mask_ms": 0.001,
+      "total_added_latency_ms": 0.376,
+      "tamper_reject_rate": 1.0
+    },
+    {
+      "cipher": "chacha20",
+      "privacy_mask": true,
+      "per_pkt_overhead_bytes": 32,
+      "inner_max_datagram": 1368,
+      "outer_max_udp_bytes": 1400,
+      "ipv4_frag_triggered": false,
+      "shards_50kB": 38,
+      "budget_37_delta_pkts": 1,
+      "wire_bytes_per_frame": 53040,
+      "wire_mbps_20fps": 8.486,
+      "cpu_encrypt_ms": 0.345,
+      "cpu_decrypt_ms": 0.302,
+      "cpu_privacy_mask_ms": 1.376,
+      "total_added_latency_ms": 2.022,
+      "tamper_reject_rate": 1.0
+    }
+  ],
+  "cloud_429_resilience": {
+    "client": {
+      "records": [
+        {
+          "phase": "normal",
+          "idx": 0,
+          "ok": true,
+          "result": "OK(glm-4v-flash): clear trail ahead",
+          "degraded": false,
+          "used_fallback": false,
+          "attempts": 1,
+          "backoff_s": 0.0,
+          "latency_s": 0.003046313000140799,
+          "error": null,
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "normal",
+          "idx": 1,
+          "ok": true,
+          "result": "OK(glm-4v-flash): clear trail ahead",
+          "degraded": false,
+          "used_fallback": false,
+          "attempts": 1,
+          "backoff_s": 0.0,
+          "latency_s": 0.002818987999944511,
+          "error": null,
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "normal",
+          "idx": 2,
+          "ok": true,
+          "result": "OK(glm-4v-flash): clear trail ahead",
+          "degraded": false,
+          "used_fallback": false,
+          "attempts": 1,
+          "backoff_s": 0.0,
+          "latency_s": 0.002822468999966077,
+          "error": null,
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "primary_429_fallback",
+          "idx": 0,
+          "ok": true,
+          "result": "FALLBACK_OK(glm-4-flash): obstacle detected",
+          "degraded": false,
+          "used_fallback": true,
+          "attempts": 1,
+          "backoff_s": 0.0,
+          "latency_s": 0.00497512399988409,
+          "error": null,
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "primary_429_fallback",
+          "idx": 1,
+          "ok": true,
+          "result": "FALLBACK_OK(glm-4-flash): obstacle detected",
+          "degraded": false,
+          "used_fallback": true,
+          "attempts": 1,
+          "backoff_s": 0.0,
+          "latency_s": 0.006790472000375303,
+          "error": null,
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "primary_429_fallback",
+          "idx": 2,
+          "ok": true,
+          "result": "FALLBACK_OK(glm-4-flash): obstacle detected",
+          "degraded": false,
+          "used_fallback": true,
+          "attempts": 1,
+          "backoff_s": 0.0,
+          "latency_s": 0.0061403790000440495,
+          "error": null,
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "outage_backoff_breaker",
+          "idx": 0,
+          "ok": false,
+          "result": "[本地降级] 云端限流熔断中，已切换离线安全提示",
+          "degraded": true,
+          "used_fallback": false,
+          "attempts": 3,
+          "backoff_s": 0.14458472746909928,
+          "latency_s": 0.16340395199995328,
+          "error": "HTTP 429 rate limit (glm-4-flash)",
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "outage_backoff_breaker",
+          "idx": 1,
+          "ok": false,
+          "result": "[本地降级] 云端限流熔断中，已切换离线安全提示",
+          "degraded": true,
+          "used_fallback": false,
+          "attempts": 3,
+          "backoff_s": 0.1463560853233819,
+          "latency_s": 0.1643528839999817,
+          "error": "HTTP 429 rate limit (glm-4-flash)",
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "outage_backoff_breaker",
+          "idx": 2,
+          "ok": false,
+          "result": "[本地降级] 云端限流熔断中，已切换离线安全提示",
+          "degraded": true,
+          "used_fallback": false,
+          "attempts": 3,
+          "backoff_s": 0.10489500297530466,
+          "latency_s": 0.12333445800004483,
+          "error": "HTTP 429 rate limit (glm-4-flash)",
+          "breaker_state": "OPEN"
+        },
+        {
+          "phase": "outage_backoff_breaker",
+          "idx": 3,
+          "ok": false,
+          "result": "[本地降级] 云端限流熔断中，已切换离线安全提示",
+          "degraded": true,
+          "used_fallback": false,
+          "attempts": 0,
+          "backoff_s": 0.0,
+          "latency_s": 3.813300008914666e-05,
+          "error": "circuit_open",
+          "breaker_state": "OPEN"
+        },
+        {
+          "phase": "outage_backoff_breaker",
+          "idx": 4,
+          "ok": false,
+          "result": "[本地降级] 云端限流熔断中，已切换离线安全提示",
+          "degraded": true,
+          "used_fallback": false,
+          "attempts": 0,
+          "backoff_s": 0.0,
+          "latency_s": 3.487499998300336e-05,
+          "error": "circuit_open",
+          "breaker_state": "OPEN"
+        },
+        {
+          "phase": "outage_backoff_breaker",
+          "idx": 5,
+          "ok": false,
+          "result": "[本地降级] 云端限流熔断中，已切换离线安全提示",
+          "degraded": true,
+          "used_fallback": false,
+          "attempts": 0,
+          "backoff_s": 0.0,
+          "latency_s": 2.8681000003416557e-05,
+          "error": "circuit_open",
+          "breaker_state": "OPEN"
+        },
+        {
+          "phase": "recovery_half_open",
+          "idx": 0,
+          "ok": true,
+          "result": "OK(glm-4v-flash): clear trail ahead",
+          "degraded": false,
+          "used_fallback": false,
+          "attempts": 1,
+          "backoff_s": 0.0,
+          "latency_s": 0.003507260999867867,
+          "error": null,
+          "breaker_state": "CLOSED"
+        },
+        {
+          "phase": "recovery_half_open",
+          "idx": 1,
+          "ok": true,
+          "result": "OK(glm-4v-flash): clear trail ahead",
+          "degraded": false,
+          "used_fallback": false,
+          "attempts": 1,
+          "backoff_s": 0.0,
+          "latency_s": 0.003064555000037217,
+          "error": null,
+          "breaker_state": "CLOSED"
+        }
+      ],
+      "breaker_snapshot": {
+        "state": "CLOSED",
+        "consecutive_failures": 0,
+        "total_trips": 1,
+        "short_circuited": 3,
+        "transitions": [
+          {
+            "t": 3271.482307265,
+            "from": "CLOSED",
+            "to": "OPEN"
+          },
+          {
+            "t": 3272.841255122,
+            "from": "OPEN",
+            "to": "HALF_OPEN"
+          },
+          {
+            "t": 3272.844715219,
+            "from": "HALF_OPEN",
+            "to": "CLOSED"
+          }
+        ]
+      }
+    },
+    "server": {
+      "mode": "normal",
+      "requests": 29,
+      "status_counts": {
+        "200": 8,
+        "429": 21
+      }
+    }
+  }
+}
