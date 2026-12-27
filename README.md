@@ -137,6 +137,21 @@ python -m unittest discover -s versions\v1.1_watch -p "test_*.py" -v
 第二阶段模块说明与实验指标见
 [`versions/v1.1_watch/README.md`](versions/v1.1_watch/README.md)。
 
+## 成员 4：XF 分组 XOR 与帧内交织
+
+旧图传仍使用 20 B VR 头（`!2sIHHHQ`）。打开 FEC 后，源片继续走 VR 头，校验片使用 20 B XF 头（`!2sIHHHHIH`，magic=`XF`）。接收端按 magic 区分两种头，按组恢复单片擦除，并按 `frame_bytes` 裁剪。
+
+```bash
+# 发送端：G=4/6/8，可选帧内 round-robin 交织（默认关闭）
+python3 glasses_main.py --fec-g 4 --interleave
+python3 display_main.py
+
+# 成员 4 对照实验（本仓库云主机无 tc netem，实验走用户态丢包器）
+python3 experiments/member4_xf_eval.py
+```
+
+实验记录见 [`experiments/member4_results.md`](experiments/member4_results.md)。
+
 ## API Key 安全说明
 
 真实 Key 放在 `config_local.py`（已被 .gitignore 忽略）或环境变量 `ZHIPU_API_KEY`，

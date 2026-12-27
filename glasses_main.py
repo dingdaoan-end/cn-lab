@@ -112,7 +112,8 @@ def make_link(relay_addr, room, name, stop_event):
     return sock, relay_addr, relay_addr
 
 
-def capture_thread(source, stop_event, sock, stream_dest):
+def capture_thread(source, stop_event, sock, stream_dest, fec_g=0,
+                   interleave=False):
     """后台图传线程：捕获 -> 压缩 -> UDP 分片发送。"""
     global CAMERA_FALLBACK
     cap = None
@@ -175,8 +176,10 @@ def capture_thread(source, stop_event, sock, stream_dest):
                                [cv2.IMWRITE_JPEG_QUALITY, config.JPEG_QUALITY])
         if ok:
             _store_latest(frame)
-            for d in protocol.fragment(frame_id, buf.tobytes(),
-                                       int(time.time() * 1000)):
+            datagrams = protocol.encode_frame(
+                frame_id, buf.tobytes(), int(time.time() * 1000),
+                group_size=fec_g, interleave=interleave)
+            for d in datagrams:
                 sock.sendto(d, stream_dest)
             frame_id += 1
         dt = time.time() - t0
@@ -219,7 +222,13 @@ def main():
     ap.add_argument("--name", default="glasses", help="本端名称")
     ap.add_argument("--cam-index", type=int, default=0,
                     help="摄像头编号（不确定先跑 check_camera.py）")
+    ap.add_argument("--fec-g", type=int, default=0, choices=[0, 4, 6, 8],
+                    help="分组 XOR 的 G（每组最多数据片数）；0=关闭，保持旧 VR 分片")
+    ap.add_argument("--interleave", action="store_true",
+                    help="开启帧内按组 round-robin 交织发送（需同时打开 --fec-g）")
     args = ap.parse_args()
+    if args.interleave and not args.fec_g:
+        raise SystemExit("--interleave 需要同时指定 --fec-g 4/6/8")
     source = "screen" if args.source == "screen" else "camera"
     global CAM_INDEX
     CAM_INDEX = args.cam_index
@@ -236,10 +245,15 @@ def main():
         config.PC_IP, config.STREAM_PORT)
 
     threading.Thread(target=capture_thread,
-                     args=(source, stop_event, sock, stream_dest),
+                     args=(source, stop_event, sock, stream_dest,
+                           args.fec_g, args.interleave),
                      daemon=True).start()
     print("=" * 52)
     print("AI 眼镜端已启动 模式=%s 房间=%s" % (mode, args.room))
+    if args.fec_g:
+        print("  XF 分组 XOR: G=%d  交织=%s  数据报=%d B"
+              % (args.fec_g, "开" if args.interleave else "关",
+                 protocol.FEC_MAX_DATAGRAM))
     print("  窗口内按 v : 抓拍识别（我看到了什么）")
     print("  终端输入问题回车 : 视觉问答")
     print("  输入 q 退出")
